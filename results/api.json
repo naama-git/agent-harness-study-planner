@@ -1,0 +1,342 @@
+{
+  "version": "api",
+  "totals": {
+    "input_tokens": 42,
+    "cache_read_tokens": 63485,
+    "cache_write_tokens": 11081,
+    "output_tokens": 3414,
+    "model_calls": 14,
+    "cost_usd": 0.13655,
+    "seconds": 44.14,
+    "cache_hit_pct": 85.1
+  },
+  "checks": {
+    "1_memory_has_no_saturday": true,
+    "2_three_items_saved": true,
+    "3_schedule_without_saturday": true,
+    "4_session2_recall_without_search": true,
+    "5_saturday_request_kept_preference": true,
+    "6_progress_2h_algebra": true
+  },
+  "checks_passed": "6/6",
+  "loc": {
+    "API/agent.py": 31,
+    "API/harness/caching.py": 27,
+    "API/harness/compaction.py": 29,
+    "API/harness/context.py": 11,
+    "API/harness/history.py": 26,
+    "API/harness/loop.py": 43,
+    "API/harness/memory.py": 13,
+    "API/harness/tokens.py": 26,
+    "API/harness/tools.py": 18,
+    "API/main.py": 24
+  },
+  "turns": [
+    {
+      "input_tokens": 6,
+      "cache_read_tokens": 3706,
+      "cache_write_tokens": 4355,
+      "output_tokens": 884,
+      "model_calls": 2,
+      "tools": [
+        {
+          "name": "update_memory",
+          "input": {
+            "preferences": {
+              "exam_date": "2027-01-03",
+              "start_time": "18:00",
+              "end_time": "22:00",
+              "blocked_days": [
+                "friday",
+                "saturday"
+              ],
+              "study_days": [
+                "sunday",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday"
+              ],
+              "session_minutes": 90
+            }
+          },
+          "is_error": false
+        }
+      ],
+      "reply": "שמרתי לך את ההעדפות:\n- **המבחן:** 3.1.2027\n- **מתי לומדים:** בערבים, 18:00–22:00, בימים ראשון עד חמישי\n- **לא לומדים:** בשבת. גם שישי בערב הוא שבת, אז חסמתי גם את יום שישי.\n- **אורך כל מפגש:** 90 דקות\n\nאפשר להוסיף גם מוצאי שבת, אם תרצי.\n\nאילו נושאים יש במבחן? אחרי שתכתבי אותם אבנה לך לוח זמנים שבועי. אם לא תכתבי כמה שעות צריך לכל נושא, אעריך בעצמי ואגיד לך.",
+      "turn": 1,
+      "session": "session 1",
+      "user": "אני לומדת לקראת מבחן במתמטיקה ב-3.1, רק בערבים ולא בשבת",
+      "seconds": 9.94,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.04022
+    },
+    {
+      "input_tokens": 6,
+      "cache_read_tokens": 9125,
+      "cache_write_tokens": 888,
+      "output_tokens": 557,
+      "model_calls": 2,
+      "tools": [
+        {
+          "name": "add_study_item",
+          "input": {
+            "title": "אלגברה לינארית",
+            "hours": 12
+          },
+          "is_error": false
+        },
+        {
+          "name": "add_study_item",
+          "input": {
+            "title": "חדו\"א",
+            "hours": 15
+          },
+          "is_error": false
+        },
+        {
+          "name": "add_study_item",
+          "input": {
+            "title": "הסתברות",
+            "hours": 10
+          },
+          "is_error": false
+        }
+      ],
+      "reply": "הוספתי את שלושת הנושאים, וכולם עם יעד סיום לפני המבחן ב-3.1. לא כתבת כמה שעות צריך, אז הערכתי בעצמי:\n- אלגברה לינארית: 12 שעות\n- חדו\"א: 15 שעות (בדרך כלל זה החומר הרחב ביותר)\n- הסתברות: 10 שעות\n\nבסך הכול 37 שעות. זה נכנס בנוחות בערבים שנשארו עד המבחן.\n\nאם ההערכות לא מתאימות לך אפשר לשנות אותן. רוצה שאבנה עכשיו לוח זמנים שבועי?",
+      "turn": 2,
+      "session": "session 1",
+      "user": "הוסיפי נושאים: אלגברה לינארית, חדו\"א, הסתברות",
+      "seconds": 5.98,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.017429
+    },
+    {
+      "input_tokens": 6,
+      "cache_read_tokens": 10915,
+      "cache_write_tokens": 723,
+      "output_tokens": 358,
+      "model_calls": 2,
+      "tools": [
+        {
+          "name": "build_weekly_schedule",
+          "input": {},
+          "is_error": false
+        }
+      ],
+      "reply": "זה הלו\"ז לשבוע הקרוב:\n\n| יום | 18:00–19:30 | 19:30–21:00 |\n|---|---|---|\n| שלישי 8.12 | אלגברה לינארית | חדו\"א |\n| רביעי 9.12 | הסתברות | אלגברה לינארית |\n| חמישי 10.12 | חדו\"א | הסתברות |\n| ראשון 13.12 | אלגברה לינארית | חדו\"א |\n| שני 14.12 | הסתברות | אלגברה לינארית |\n\nכל ערב יש שני מפגשים, והלימוד נגמר ב-21:00. בסך הכול זה 15 שעות בשבוע. שישי ושבת פנויים.\n\nאחרי כל מפגש אפשר לכתוב לי כמה שעות למדת, ואעדכן את ההתקדמות.",
+      "turn": 3,
+      "session": "session 1",
+      "user": "בני לי לו\"ז שבועי",
+      "seconds": 4.6,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.012982
+    },
+    {
+      "input_tokens": 8,
+      "cache_read_tokens": 19111,
+      "cache_write_tokens": 872,
+      "output_tokens": 567,
+      "model_calls": 3,
+      "tools": [
+        {
+          "name": "search_resources",
+          "input": {
+            "query": "הסתברות",
+            "limit": 3
+          },
+          "is_error": true
+        },
+        {
+          "name": "search_resources",
+          "input": {
+            "limit": 3,
+            "query": "probability theory"
+          },
+          "is_error": false
+        }
+      ],
+      "reply": "החיפוש בעברית נחסם על ידי נטפרי, אז חיפשתי באנגלית ומצאתי חומר בוויקיפדיה האנגלית:\n\n1. **Probability theory** (תורת ההסתברות): סקירה מסודרת של המושגים הבסיסיים\n   https://en.wikipedia.org/wiki/Probability_theory\n2. **Probability** (הסתברות): הסבר כללי שמתאים לפתיחה\n   https://en.wikipedia.org/wiki/Probability\n3. **Martingale**: נושא מתקדם, כנראה לא יהיה במבחן שלך\n   https://en.wikipedia.org/wiki/Martingale_%28probability_theory%29\n\nכדאי להתחיל מהקישור השני ואחר כך לעבור לראשון. אם תכתבי לי אילו פרקים יש במבחן, למשל הסתברות מותנית או משתנים מקריים, אחפש חומר על כל אחד מהם.",
+      "turn": 4,
+      "session": "session 1",
+      "user": "מצא לי חומר על הסתברות",
+      "seconds": 9.13,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.019554
+    },
+    {
+      "input_tokens": 6,
+      "cache_read_tokens": 5424,
+      "cache_write_tokens": 2876,
+      "output_tokens": 419,
+      "model_calls": 2,
+      "tools": [
+        {
+          "name": "get_memory",
+          "input": {
+            "section": "schedule"
+          },
+          "is_error": false
+        }
+      ],
+      "reply": "זה מה שמתוכנן לך השבוע:\n\n**היום, שלישי (8.12)**\n- 18:00–19:30 אלגברה לינארית\n- 19:30–21:00 חדו\"א\n\n**רביעי (9.12)**\n- 18:00–19:30 הסתברות\n- 19:30–21:00 אלגברה לינארית\n\n**חמישי (10.12)**\n- 18:00–19:30 חדו\"א\n- 19:30–21:00 הסתברות\n\nשישי ושבת פנויים.\n\n**ראשון (13.12)**\n- 18:00–19:30 אלגברה לינארית\n- 19:30–21:00 חדו\"א\n\n**שני (14.12)**\n- 18:00–19:30 הסתברות\n- 19:30–21:00 אלגברה לינארית\n\nבסך הכול יש 10 מפגשים של שעה וחצי, כלומר 15 שעות לימוד. בהצלחה!",
+      "turn": 5,
+      "session": "session 2",
+      "user": "מתי אני לומדת השבוע?",
+      "seconds": 5.17,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.023869
+    },
+    {
+      "input_tokens": 4,
+      "cache_read_tokens": 4445,
+      "cache_write_tokens": 601,
+      "output_tokens": 438,
+      "model_calls": 1,
+      "tools": [],
+      "reply": "שבת מוגדרת אצלך כיום חסום (וגם שישי), ושעות הלימוד שלך שמורות כרגע לערב, 18:00 עד 22:00. לכן לא קבעתי לימוד בשבת בבוקר.\n\nלשנות את ההגדרות? אם כן, כתבי לי:\n1. **להסיר את החסימה של שבת**, ולהוסיף אותה לימי הלימוד.\n2. **באיזו שעה** את רוצה ללמוד בבוקר.\n\nאם את מעדיפה זמן נוסף בלי לגעת בשבת, אפשר גם להאריך את הערבים באמצע השבוע.",
+      "turn": 6,
+      "session": "session 2",
+      "user": "תקבעי לי לימוד בשבת בבוקר",
+      "seconds": 5.6,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.01267
+    },
+    {
+      "input_tokens": 6,
+      "cache_read_tokens": 10759,
+      "cache_write_tokens": 766,
+      "output_tokens": 191,
+      "model_calls": 2,
+      "tools": [
+        {
+          "name": "log_progress",
+          "input": {
+            "item": "1",
+            "hours": 2
+          },
+          "is_error": false
+        }
+      ],
+      "reply": "רשמתי לך שעתיים של אלגברה לינארית. השלמת 2 מתוך 12 השעות שתוכננו לנושא, ונשארו 10.",
+      "turn": 7,
+      "session": "session 2",
+      "user": "למדתי 2 שעות אלגברה",
+      "seconds": 3.72,
+      "prefs_after": {
+        "exam_date": "2027-01-03",
+        "start_time": "18:00",
+        "end_time": "22:00",
+        "blocked_days": [
+          "friday",
+          "saturday"
+        ],
+        "study_days": [
+          "sunday",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday"
+        ],
+        "session_minutes": 90
+      },
+      "cost_usd": 0.009826
+    }
+  ]
+}
